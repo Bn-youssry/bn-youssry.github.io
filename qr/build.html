@@ -2655,7 +2655,7 @@ function restore(it){
 function parseMessage(txt){
   var found={}, name='';
   String(txt||'').split(/\r?\n/).forEach(function(line){
-    var m=line.match(/^\s*([^:：]{2,30})[:：]\s*(.+?)\s*$/);
+    var m=line.match(/^\s*([^:：]{1,30})[:：]\s*(.+?)\s*$/);
     if(!m) return;
     var lab=m[1].replace(/[^\u0600-\u06FFa-zA-Z ]/g,'').trim().toLowerCase();
     var val=m[2].trim();
