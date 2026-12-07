@@ -2524,7 +2524,11 @@ function collect(){
   var cfg={n:(document.getElementById('fName').value||'').trim(), t:(document.getElementById('fTag').value||'').trim(), p:S.photo||'', l:l, o:o};
   return cfg;
 }
-function pageBase(){ return location.href.replace(/build\.html.*$/,''); }
+var PROD='https://bn-youssry.github.io/qr/';
+function pageBase(){
+  if(location.protocol==='file:') return PROD;
+  return location.href.replace(/build\.html.*$/,'');
+}
 
 /* ---------- QR ---------- */
 function qrCanvas(url,px){
