@@ -245,6 +245,48 @@ body {
     width: 16px;
     height: 16px;
     accent-color: var(--brass);
+    flex: 0 0 auto;
+}
+
+.int-agree span {
+    line-height: 1.7;
+}
+
+.int-agree-err input {
+    outline: 2px solid #e8a08c;
+    outline-offset: 2px;
+}
+
+.int-terms-list {
+    list-style: none;
+    counter-reset: trm;
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+.int-terms-list li {
+    counter-increment: trm;
+    position: relative;
+    padding-inline-start: 30px;
+    margin: 0 0 11px;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.95;
+    color: var(--muted);
+}
+
+.int-terms-list li:last-child {
+    margin-bottom: 0;
+}
+
+.int-terms-list li::before {
+    content: counter(trm) ".";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    color: var(--brass);
+    font-weight: 500;
+    font-size: 13px;
 }
 
 .int-submit {
@@ -301,11 +343,14 @@ html.splashing::-webkit-scrollbar-corner{background:#0F2A24}
 <div id="page" class="int-page" dir="rtl"></div>
 <script>
 var DATA = [{"ar": "إيه طبيعة البيزنس بتاعك؟ وإيه نوع المنتجات أو الخدمة اللي بتقدمها؟", "en": "What is the nature of your business, and what products or services do you offer?", "entry": "1041861408"}, {"ar": "بقالك قد إيه في السوق؟", "en": "How long have you been in the market?", "entry": "387988699"}, {"ar": "إيه أكتر منتج أو خدمة بتركز عليها؟ وإيه أكتر منتج أو خدمة فيها هامش ربح؟", "en": "Which product or service do you focus on most, and which has the highest profit margin?", "entry": "1435164627"}, {"ar": "إيه نقاط قوتك؟", "en": "What are your strengths?", "entry": "1558383437"}, {"ar": "منتجك أو خدمتك بتحل إيه مشكلة للعميل؟", "en": "What problem does your product or service solve for the customer?", "entry": "360555613"}, {"ar": "متوسط مبيعاتك الشهرية قد إيه؟", "en": "What are your average monthly sales?", "entry": "1114329973"}, {"ar": "متوسط عدد الأوردرات أو العملاء في الشهر؟", "en": "Average number of orders or customers per month?", "entry": "1937476132"}, {"ar": "متوسط هامش الربح قد إيه؟", "en": "What is your average profit margin?", "entry": "1265784748"}, {"ar": "متوقع تبيع بكام في الشهر؟", "en": "How much do you expect to sell per month?", "entry": "1476837740"}, {"ar": "عندك مشكلة في المخزون؟ وتقدر توفر المنتج في حالة الطلب خلال قد إيه؟", "en": "Do you have any stock issues, and how fast can you fulfill an order?", "entry": "2062339938"}, {"ar": "اشتغلت أونلاين قبل كده؟ (إعلانات أو أورجانيك)", "en": "Have you worked online before (ads or organic)?", "entry": "64356742"}, {"ar": "عندك ويبسايت ولا لأ؟", "en": "Do you have a website or not?", "entry": "353275384"}, {"ar": "أي مشكلة قابلتها في التسويق قبل كده؟", "en": "Any marketing problems you have faced before?", "entry": "1771777492"}, {"ar": "مين عميلك المثالي؟", "en": "Who is your ideal customer?", "entry": "1275434419"}, {"ar": "مين الفئة المستهدفة؟", "en": "Who is your target audience?", "entry": "999288306"}, {"ar": "مين منافسينك؟ (ابعت لينكاتهم)", "en": "Who are your competitors? (Send their links)", "entry": "1096855627"}, {"ar": "إيه هدف الإعلانات: مبيعات، انتشار، ولا براندنج؟", "en": "What is the goal of the ads: sales, reach, or branding?", "entry": "1926944593"}, {"ar": "جاهز تصرف كام على الإعلانات؟ والميزانية قابلة للزيادة ولا لأ؟", "en": "How much are you ready to spend on ads, and can the budget increase or not?", "entry": "1933854872"}, {"ar": "بتتعامل مع شركة شحن ولا لأ؟ واسمها إيه؟", "en": "Do you work with a shipping company or not, and what is its name?", "entry": "1090643576"}, {"ar": "إيه سياسات الاستبدال والاسترجاع الخاصة بيك؟", "en": "What are your exchange and return policies?", "entry": "2098063180"}];
-var T = {"title": {"ar": "استمارة بيانات عميل جديد", "en": "New Client Intake"}, "intro": {"ar": "من فضلك املأ البيانات دي بشكل واضح، عشان نقدر نجهز خطة تسويق مناسبة لبيزنسك.", "en": "Please fill in these details clearly so we can prepare a marketing plan that fits your business."}, "basics": {"ar": "البيانات الأساسية", "en": "Basic details"}, "questions": {"ar": "الأسئلة", "en": "Questions"}, "name": {"ar": "اسم العميل", "en": "Client name"}, "phone": {"ar": "رقم التليفون", "en": "Phone number"}, "link": {"ar": "لينك المشروع (اسم الشركة / الموقع / صفحة فيسبوك أو إنستجرام)", "en": "Project link (company name / website / Facebook or Instagram page)"}, "termsTitle": {"ar": "الشروط والاتفاق", "en": "Terms & agreement"}, "termsPlaceholder": {"ar": "هتتضاف هنا شروط التعاون قبل ما تبعت الرابط لعميلك.", "en": "The collaboration terms will be added here before you share the link with a client."}, "agree": {"ar": "أوافق على الشروط والاتفاق", "en": "I agree to the terms and agreement"}, "send": {"ar": "إرسال", "en": "Send"}, "sending": {"ar": "جاري الإرسال...", "en": "Sending..."}, "sent": {"ar": "تم استلام ردك بنجاح. شكرًا ليك!", "en": "Your response has been received. Thank you!"}, "failed": {"ar": "حصلت مشكلة في الإرسال. حاول تاني.", "en": "Something went wrong while sending. Please try again."}, "required": {"ar": "الحقول دي مطلوبة", "en": "These fields are required"}, "themeTo": {"ar": "الوضع الفاتح", "en": "Light mode"}, "langTo": {"ar": "English", "en": "عربي"}};
+var TERMS = ["عدم نشر أو استخدام أي محتوى يحتوي على موسيقى", "عدم استخدام أو نشر صور أو فيديوهات لنساء غير محجبات", "يلتزم العميل بتوفير محتوى يتوافق مع هذه الضوابط، سواء كان تصويراً حقيقياً أو محتوى مولداً بالذكاء الاصطناعي.", "نحتفظ بحق رفض أي مادة إعلانية أو محتوى لا يتوافق مع سياسات العمل المتفق عليها.", "يجب أن تكون جميع الصور والفيديوهات والتصميمات المستخدمة مملوكة للعميل", "العميل مسؤول عن توفير الصور والفيديوهات والمعلومات اللازمة للتسويق والإعلان.", "في حالة عدم توفير محتوى بشكل منتظم، لا نتحمل مسؤولية ضعف أداء الحملات", "الاعتماد الكامل على صور وفيديوهات الذكاء الاصطناعي (AI) قد يؤثر على مصداقية المنتج ومعدلات التحويل، خصوصاً إذا كان المحتوى لا يعكس المنتج الحقيقي."];
+var T = {"title": {"ar": "استمارة بيانات عميل جديد", "en": "New Client Intake"}, "intro": {"ar": "من فضلك املأ البيانات دي بشكل واضح، عشان نقدر نجهز خطة تسويق مناسبة لبيزنسك.", "en": "Please fill in these details clearly so we can prepare a marketing plan that fits your business."}, "basics": {"ar": "البيانات الأساسية", "en": "Basic details"}, "questions": {"ar": "الأسئلة", "en": "Questions"}, "name": {"ar": "اسم العميل", "en": "Client name"}, "phone": {"ar": "رقم التليفون", "en": "Phone number"}, "link": {"ar": "لينك المشروع (اسم الشركة / الموقع / صفحة فيسبوك أو إنستجرام)", "en": "Project link (company name / website / Facebook or Instagram page)"}, "termsTitle": {"ar": "الشروط والأحكام", "en": "Terms & Conditions"}, "agree": {"ar": "أوافق على الشروط والأحكام", "en": "I agree to the terms and conditions"}, "agreeReq": {"ar": "لازم توافق على الشروط والأحكام قبل الإرسال.", "en": "You must agree to the terms and conditions before sending."}, "send": {"ar": "إرسال", "en": "Send"}, "sending": {"ar": "جاري الإرسال...", "en": "Sending..."}, "sent": {"ar": "تم استلام ردك بنجاح. شكرًا ليك!", "en": "Your response has been received. Thank you!"}, "failed": {"ar": "حصلت مشكلة في الإرسال. حاول تاني.", "en": "Something went wrong while sending. Please try again."}, "required": {"ar": "الحقول دي مطلوبة", "en": "These fields are required"}, "themeTo": {"ar": "الوضع الفاتح", "en": "Light mode"}, "langTo": {"ar": "English", "en": "عربي"}};
 var ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSfe05fc0yYdRVbBTgI4Yjaay3HLydc_7HQPr4btN1G21Fn-Pg/formResponse';
 var ENTRY_BASICS = { __name: '965519327', __phone: '970407418', __link: '1438232201' };
+var ENTRY_AGREE = '1741343076';
+var AGREE_VALUE = 'أوافق على الشروط والأحكام';
 var T0 = (window.performance && performance.now) ? performance.now() : Date.now();
-var lang = 'ar', light = false, values = {}, agree = false, status = 'idle', missing = false;
+var lang = 'ar', light = false, values = {}, agree = false, agreeMissing = false, status = 'idle', missing = false;
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function L(p){ return p[lang]; }
 function render(){
@@ -332,9 +377,13 @@ function render(){
     h += '<textarea class="int-input int-textarea" rows="2" data-k="' + q.entry + '">' + esc(values[q.entry] || '') + '</textarea></label>';
   });
   h += '</section>';
-  h += '<section class="int-section"><h2 class="int-section-title">' + esc(L(T.termsTitle)) + '</h2>';
-  h += '<p class="int-terms">' + esc(L(T.termsPlaceholder)) + '</p>';
-  h += '<label class="int-agree"><input type="checkbox" id="cbAgree"' + (agree ? ' checked' : '') + '><span>' + esc(L(T.agree)) + '</span></label></section>';
+  h += '<section class="int-section int-terms-section"><h2 class="int-section-title">' + esc(T.termsTitle.ar) + '</h2>';
+  h += '<ol class="int-terms-list" dir="rtl">';
+  TERMS.forEach(function(t){ h += '<li>' + esc(t) + '</li>'; });
+  h += '</ol>';
+  h += '<label class="int-agree' + (agreeMissing ? ' int-agree-err' : '') + '"><input type="checkbox" id="cbAgree"' + (agree ? ' checked' : '') + '><span>' + esc(L(T.agree)) + ' <span class="int-req">*</span></span></label>';
+  if (agreeMissing) h += '<p class="int-missing int-missing-terms">' + esc(L(T.agreeReq)) + '</p>';
+  h += '</section>';
   if (status === 'sent') { h += '<p class="int-success">' + esc(L(T.sent)) + '</p>'; }
   else {
     h += '<button type="button" class="int-submit" id="btnSend"' + (status === 'sending' ? ' disabled' : '') + '>' + esc(status === 'sending' ? L(T.sending) : L(T.send)) + '</button>';
@@ -346,17 +395,30 @@ function render(){
   });
   var t1 = document.getElementById('tgTheme'); if (t1) t1.addEventListener('click', function(){ light = !light; render(); });
   var t2 = document.getElementById('tgLang'); if (t2) t2.addEventListener('click', function(){ lang = (lang === 'ar' ? 'en' : 'ar'); render(); });
-  var cb = document.getElementById('cbAgree'); if (cb) cb.addEventListener('change', function(){ agree = cb.checked; });
+  var cb = document.getElementById('cbAgree'); if (cb) cb.addEventListener('change', function(){
+    agree = cb.checked;
+    if (agree && agreeMissing) {
+      agreeMissing = false;
+      var wrap = document.querySelector('.int-agree'); if (wrap) wrap.classList.remove('int-agree-err');
+      var msg = document.querySelector('.int-missing-terms'); if (msg && msg.parentNode) msg.parentNode.removeChild(msg);
+    }
+  });
   var btn = document.getElementById('btnSend'); if (btn) btn.addEventListener('click', submit);
 }
 function submit(){
-  if (!(values.__name || '').trim() || !(values.__phone || '').trim() || !(values.__link || '').trim()) {
-    missing = true; render(); return;
+  var basicsMissing = !(values.__name || '').trim() || !(values.__phone || '').trim() || !(values.__link || '').trim();
+  agreeMissing = !agree;
+  if (basicsMissing || agreeMissing) {
+    missing = basicsMissing; render();
+    var tgt = basicsMissing ? document.querySelector('.int-missing') : document.getElementById('cbAgree');
+    if (tgt && tgt.scrollIntoView) { try { tgt.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch(e) { tgt.scrollIntoView(); } }
+    return;
   }
-  missing = false; status = 'sending'; render();
+  missing = false; agreeMissing = false; status = 'sending'; render();
   var payload = new URLSearchParams();
   Object.keys(ENTRY_BASICS).forEach(function(k){ payload.append('entry.' + ENTRY_BASICS[k], values[k] || ''); });
   DATA.forEach(function(q){ payload.append('entry.' + q.entry, values[q.entry] || ''); });
+  payload.append('entry.' + ENTRY_AGREE, agree ? AGREE_VALUE : '');
   payload.append('fvv', '1'); payload.append('pageHistory', '0');
   fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: payload })
     .then(function(){ status = 'sent'; render(); })
