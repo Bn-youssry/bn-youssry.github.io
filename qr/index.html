@@ -67,7 +67,7 @@ a{color:inherit}
   display:flex;align-items:center;justify-content:center;
 }
 .avatar::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--brass);opacity:.55;pointer-events:none}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .avatar .ini{font-family:'Playfair Display','Aref Ruqaa',serif;font-size:36px;color:var(--brass);letter-spacing:.02em}
 h1{
   font-family:'Playfair Display','Aref Ruqaa',Georgia,serif;
@@ -223,7 +223,8 @@ function renderClient(c){
      '<button type="button" class="tg" id="tgTheme" aria-label="theme">'+(state.light?'☾':'☀')+'</button></div></header>';
   h+='<main class="hero">';
   var ini=(c.n||'').trim().split(/\s+/).slice(0,2).map(function(w){return w[0]||'';}).join('').toUpperCase();
-  h+='<div class="avatar">'+(c.p?'<img src="'+esc(c.p)+'" alt="'+esc(c.n||'')+'">':'<span class="ini">'+esc(ini||'A')+'</span>')+'</div>';
+  h+='<div class="avatar"><span class="ini">'+esc(ini||'A')+'</span>'+
+     (c.p?'<img src="'+esc(c.p)+'" alt="'+esc(c.n||'')+'" onerror="this.remove()">':'')+'</div>';
   h+='<h1>'+esc(c.n||'')+'</h1>';
   if(c.t) h+='<p class="tagline">'+esc(c.t)+'</p>';
   h+='<div class="orn"><span></span><i></i><span></span></div>';
@@ -312,6 +313,7 @@ function bindPicker(){
 }
 
 function paint(){
+  applyTheme();
   var app=document.getElementById('app');
   var cfg=readHash();
   app.innerHTML = cfg ? renderClient(cfg) : renderPicker();
