@@ -314,6 +314,50 @@ body {
     cursor: default;
 }
 
+.int-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: stretch;
+}
+
+.int-actions .int-submit {
+    flex: 1 1 220px;
+    width: auto;
+    margin-top: 0;
+}
+
+.int-wa {
+    flex: 1 1 190px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 12px 18px;
+    border: 1px solid var(--brass);
+    border-radius: 2px;
+    color: var(--accent);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.int-wa:hover {
+    background: rgba(176, 141, 87, 0.14);
+}
+
+.int-wa svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    fill: currentColor;
+}
+
 .int-success {
     border: 1px solid var(--brass);
     color: var(--accent);
@@ -352,7 +396,7 @@ html.splashing::-webkit-scrollbar-corner{background:#0F2A24}
 <script>
 var DATA = [{"ar": "إيه طبيعة البيزنس بتاعك؟ وإيه نوع المنتجات أو الخدمة اللي بتقدمها؟", "en": "What is the nature of your business, and what products or services do you offer?", "entry": "1041861408"}, {"ar": "بقالك قد إيه في السوق؟", "en": "How long have you been in the market?", "entry": "387988699"}, {"ar": "إيه أكتر منتج أو خدمة بتركز عليها؟ وإيه أكتر منتج أو خدمة فيها هامش ربح؟", "en": "Which product or service do you focus on most, and which has the highest profit margin?", "entry": "1435164627"}, {"ar": "إيه نقاط قوتك؟", "en": "What are your strengths?", "entry": "1558383437"}, {"ar": "منتجك أو خدمتك بتحل إيه مشكلة للعميل؟", "en": "What problem does your product or service solve for the customer?", "entry": "360555613"}, {"ar": "متوسط مبيعاتك الشهرية قد إيه؟", "en": "What are your average monthly sales?", "entry": "1114329973"}, {"ar": "متوسط عدد الأوردرات أو العملاء في الشهر؟", "en": "Average number of orders or customers per month?", "entry": "1937476132"}, {"ar": "متوسط هامش الربح قد إيه؟", "en": "What is your average profit margin?", "entry": "1265784748"}, {"ar": "متوقع تبيع بكام في الشهر؟", "en": "How much do you expect to sell per month?", "entry": "1476837740"}, {"ar": "عندك مشكلة في المخزون؟ وتقدر توفر المنتج في حالة الطلب خلال قد إيه؟", "en": "Do you have any stock issues, and how fast can you fulfill an order?", "entry": "2062339938"}, {"ar": "اشتغلت أونلاين قبل كده؟ (إعلانات أو أورجانيك)", "en": "Have you worked online before (ads or organic)?", "entry": "64356742"}, {"ar": "عندك ويبسايت ولا لأ؟", "en": "Do you have a website or not?", "entry": "353275384"}, {"ar": "أي مشكلة قابلتها في التسويق قبل كده؟", "en": "Any marketing problems you have faced before?", "entry": "1771777492"}, {"ar": "مين عميلك المثالي؟", "en": "Who is your ideal customer?", "entry": "1275434419"}, {"ar": "مين الفئة المستهدفة؟", "en": "Who is your target audience?", "entry": "999288306"}, {"ar": "مين منافسينك؟ (ابعت لينكاتهم)", "en": "Who are your competitors? (Send their links)", "entry": "1096855627"}, {"ar": "إيه هدف الإعلانات: مبيعات، انتشار، ولا براندنج؟", "en": "What is the goal of the ads: sales, reach, or branding?", "entry": "1926944593"}, {"ar": "جاهز تصرف كام على الإعلانات؟ والميزانية قابلة للزيادة ولا لأ؟", "en": "How much are you ready to spend on ads, and can the budget increase or not?", "entry": "1933854872"}, {"ar": "بتتعامل مع شركة شحن ولا لأ؟ واسمها إيه؟", "en": "Do you work with a shipping company or not, and what is its name?", "entry": "1090643576"}, {"ar": "إيه سياسات الاستبدال والاسترجاع الخاصة بيك؟", "en": "What are your exchange and return policies?", "entry": "2098063180"}];
 var TERMS = ["عدم نشر أو استخدام أي محتوى يحتوي على موسيقى", "عدم استخدام أو نشر صور أو فيديوهات لنساء غير محجبات", "يلتزم العميل بتوفير محتوى يتوافق مع هذه الضوابط، سواء كان تصويراً حقيقياً أو محتوى مولداً بالذكاء الاصطناعي.", "نحتفظ بحق رفض أي مادة إعلانية أو محتوى لا يتوافق مع سياسات العمل المتفق عليها.", "يجب أن تكون جميع الصور والفيديوهات والتصميمات المستخدمة مملوكة للعميل", "العميل مسؤول عن توفير الصور والفيديوهات والمعلومات اللازمة للتسويق والإعلان.", "في حالة عدم توفير محتوى بشكل منتظم، لا نتحمل مسؤولية ضعف أداء الحملات", "الاعتماد الكامل على صور وفيديوهات الذكاء الاصطناعي (AI) قد يؤثر على مصداقية المنتج ومعدلات التحويل، خصوصاً إذا كان المحتوى لا يعكس المنتج الحقيقي."];
-var T = {"title": {"ar": "استمارة بيانات عميل جديد", "en": "New Client Intake"}, "intro": {"ar": "من فضلك املأ البيانات دي بشكل واضح، عشان نقدر نجهز خطة تسويق مناسبة لبيزنسك.", "en": "Please fill in these details clearly so we can prepare a marketing plan that fits your business."}, "basics": {"ar": "البيانات الأساسية", "en": "Basic details"}, "questions": {"ar": "الأسئلة", "en": "Questions"}, "name": {"ar": "اسم العميل", "en": "Client name"}, "phone": {"ar": "رقم التليفون", "en": "Phone number"}, "link": {"ar": "لينك المشروع (اسم الشركة / الموقع / صفحة فيسبوك أو إنستجرام)", "en": "Project link (company name / website / Facebook or Instagram page)"}, "termsTitle": {"ar": "الشروط والأحكام", "en": "Terms & Conditions"}, "agree": {"ar": "أوافق على الشروط والأحكام", "en": "I agree to the terms and conditions"}, "agreeReq": {"ar": "لازم توافق على الشروط والأحكام قبل الإرسال.", "en": "You must agree to the terms and conditions before sending."}, "send": {"ar": "إرسال", "en": "Send"}, "sending": {"ar": "جاري الإرسال...", "en": "Sending..."}, "sent": {"ar": "تم إرسال البيانات", "en": "Your data has been sent"}, "sentNote": {"ar": "لو محتاج تأكيد، كلّمني.", "en": "If you need confirmation, message me."}, "failed": {"ar": "حصلت مشكلة في الإرسال. حاول تاني.", "en": "Something went wrong while sending. Please try again."}, "required": {"ar": "الحقول دي مطلوبة", "en": "These fields are required"}, "themeTo": {"ar": "الوضع الفاتح", "en": "Light mode"}, "langTo": {"ar": "English", "en": "عربي"}};
+var T = {"title": {"ar": "استمارة بيانات عميل جديد", "en": "New Client Intake"}, "intro": {"ar": "من فضلك املأ البيانات دي بشكل واضح، عشان نقدر نجهز خطة تسويق مناسبة لبيزنسك.", "en": "Please fill in these details clearly so we can prepare a marketing plan that fits your business."}, "basics": {"ar": "البيانات الأساسية", "en": "Basic details"}, "questions": {"ar": "الأسئلة", "en": "Questions"}, "name": {"ar": "اسم العميل", "en": "Client name"}, "phone": {"ar": "رقم التليفون", "en": "Phone number"}, "link": {"ar": "لينك المشروع (اسم الشركة / الموقع / صفحة فيسبوك أو إنستجرام)", "en": "Project link (company name / website / Facebook or Instagram page)"}, "termsTitle": {"ar": "الشروط والأحكام", "en": "Terms & Conditions"}, "agree": {"ar": "أوافق على الشروط والأحكام", "en": "I agree to the terms and conditions"}, "agreeReq": {"ar": "لازم توافق على الشروط والأحكام قبل الإرسال.", "en": "You must agree to the terms and conditions before sending."}, "send": {"ar": "إرسال", "en": "Send"}, "sending": {"ar": "جاري الإرسال...", "en": "Sending..."}, "sent": {"ar": "تم إرسال البيانات", "en": "Your data has been sent"}, "sentNote": {"ar": "لو محتاج تأكيد، كلّمني.", "en": "If you need confirmation, message me."}, "waBtn": {"ar": "تواصل مباشر على واتساب", "en": "Chat on WhatsApp"}, "failed": {"ar": "حصلت مشكلة في الإرسال. حاول تاني.", "en": "Something went wrong while sending. Please try again."}, "required": {"ar": "الحقول دي مطلوبة", "en": "These fields are required"}, "themeTo": {"ar": "الوضع الفاتح", "en": "Light mode"}, "langTo": {"ar": "English", "en": "عربي"}};
 var ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSfe05fc0yYdRVbBTgI4Yjaay3HLydc_7HQPr4btN1G21Fn-Pg/formResponse';
 var ENTRY_BASICS = { __name: '965519327', __phone: '970407418', __link: '1438232201' };
 var ENTRY_AGREE = '1741343076';
@@ -394,7 +438,10 @@ function render(){
   h += '</section>';
   if (status === 'sent') { h += '<p class="int-success">' + esc(L(T.sent)) + '<span class="int-note">' + esc(L(T.sentNote)) + '</span></p>'; }
   else {
+    h += '<div class="int-actions">';
     h += '<button type="button" class="int-submit" id="btnSend"' + (status === 'sending' ? ' disabled' : '') + '>' + esc(status === 'sending' ? L(T.sending) : L(T.send)) + '</button>';
+    h += '<a class="int-wa" href="https://wa.me/201090994870" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.3c1.4.7 3 1.1 4.8 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12 3.6 7.4 7.4 3.6 12 3.6s8.4 3.8 8.4 8.4-3.8 8.2-8.4 8.2z"/></svg><span>' + esc(L(T.waBtn)) + '</span></a>';
+    h += '</div>';
     if (status === 'error') h += '<p class="int-error">' + esc(L(T.failed)) + '</p>';
   }
   page.innerHTML = h;
